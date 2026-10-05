@@ -39,7 +39,6 @@ RDEPEND="dev-python/typing-extensions
 	 python? ( ${PYTHON_DEPS} )
 	 !dev-libs/protobuf
 	 !dev-libs/libfmt
-	 !dev-python/pybind11
 "
 
 PATCHES=(
