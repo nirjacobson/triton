@@ -13,11 +13,14 @@ KEYWORDS="amd64 arm64"
 SLOT="13"
 
 src_unpack() {
+        addwrite /var/log/cuda-installer.log
+
 	cp "${DISTDIR}/${A[0]}" "${WORKDIR}/"
 	chmod +x "${WORKDIR}/${A[0]}"
 	mkdir "${WORKDIR}/${PN}-${PV}"
 	${WORKDIR}/${A[0]} --extract="${WORKDIR}/${PN}-${PV}"
-	rm "${WORKDIR}/${PN}-${PV}"/*.run
+	rm /var/log/cuda-installer.log
+        rm "${WORKDIR}/${PN}-${PV}"/*.run
 }
 
 src_install() {
