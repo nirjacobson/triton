@@ -48,7 +48,14 @@ src_unpack() {
 }
 
 src_compile() {
-	emake modules KERNEL_UNAME=${KERNEL_UNAME}
+	local nv_arch
+	if use amd64; then
+		nv_arch="x86_64"
+	elif use arm64; then
+		nv_arch="aarch64"
+	fi
+
+	emake modules TARGET_ARCH=${nv_arch} KERNEL_UNAME=${KERNEL_UNAME}
 }
 
 src_install() {
