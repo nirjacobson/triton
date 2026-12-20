@@ -14,7 +14,7 @@ RESTRICT="mirror"
 case ${ARCH} in
 	amd64)
 		EGIT_REPO_URI="https://github.com/NVIDIA/open-gpu-kernel-modules.git"
-		EGIT_COMMIT="580.95"
+		EGIT_COMMIT="580.95.05"
 		;;
 	arm64)
 		EGIT_REPO_URI="https://github.com/mariobalanica/open-gpu-kernel-modules.git"
