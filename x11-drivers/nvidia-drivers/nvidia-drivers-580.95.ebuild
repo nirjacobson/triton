@@ -53,7 +53,9 @@ src_compile() {
 		SYSOUT="${KV_OUT_DIR}"
 		IGNORE_CC_MISMATCH=yes
 	)
+	use amd64 && mymakeargs+=( ARCH=x86_64 )
 	use amd64 && mymakeargs+=( TARGET_ARCH=x86_64 )
+	use arm64 && mymakeargs+=( ARCH=aarch64 )
 	use arm64 && mymakeargs+=( TARGET_ARCH=aarch64 )
 
 	emake "${mymakeargs[@]}" modules KERNEL_UNAME=${KERNEL_UNAME}
@@ -69,7 +71,9 @@ src_install() {
 		SYSOUT="${KV_OUT_DIR}"
 		INSTALL_MOD_PATH="${ED}"
 	)
+	use amd64 && mymakeargs+=( ARCH=x86_64 )
 	use amd64 && mymakeargs+=( TARGET_ARCH=x86_64 )
+	use arm64 && mymakeargs+=( ARCH=aarch64 )
 	use arm64 && mymakeargs+=( TARGET_ARCH=aarch64 )
 
 	emake "${mymakeargs[@]}" modules_install KERNEL_UNAME=${KERNEL_UNAME} INSTALL_MOD_PATH="${ED}"
