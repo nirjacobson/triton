@@ -56,7 +56,14 @@ src_install() {
 	mkdir -p ${ED}/usr/lib64/xorg/modules/drivers
 	mkdir "${ED}/usr/lib/firmware"
 
-	emake modules_install KERNEL_UNAME=${KERNEL_UNAME} INSTALL_MOD_PATH="${ED}"
+	local nv_arch
+	if use amd64; then
+		nv_arch="x86_64"
+	elif use arm64; then
+		nv_arch="aarch64"
+	fi
+
+	emake modules_install TARGET_ARCH=${nv_arch} KERNEL_UNAME=${KERNEL_UNAME} INSTALL_MOD_PATH="${ED}"
 
 	cd ${WORKDIR}/NVIDIA*580.95.05
 	cp -rf firmware "${ED}/usr/lib/"
