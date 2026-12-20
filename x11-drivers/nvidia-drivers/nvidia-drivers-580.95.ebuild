@@ -48,14 +48,24 @@ src_unpack() {
 }
 
 src_compile() {
-	local nv_arch
-	if use amd64; then
-		nv_arch="x86_64"
-	elif use arm64; then
-		nv_arch="aarch64"
-	fi
+	local mymakeargs=(
+		SYSSRC="${KV_DIR}"
+		SYSOUT="${KV_OUT_DIR}"
+	)
 
-	emake modules TARGET_ARCH=${nv_arch} KERNEL_UNAME=${KERNEL_UNAME}
+	case "${ARCH}" in
+		amd64)
+			mymakeargs+=( TARGET_ARCH=x86_64 )
+			;;
+		arm64)
+			mymakeargs+=( TARGET_ARCH=aarch64 )
+			;;
+		*)
+			die "Unsupported architecture: ${ARCH}"
+			;;
+	esac
+
+	emake "${mymakeargs[@]}" modules KERNEL_UNAME=${KERNEL_UNAME}
 }
 
 src_install() {
@@ -63,14 +73,7 @@ src_install() {
 	mkdir -p ${ED}/usr/lib64/xorg/modules/drivers
 	mkdir "${ED}/usr/lib/firmware"
 
-	local nv_arch
-	if use amd64; then
-		nv_arch="x86_64"
-	elif use arm64; then
-		nv_arch="aarch64"
-	fi
-
-	emake modules_install TARGET_ARCH=${nv_arch} KERNEL_UNAME=${KERNEL_UNAME} INSTALL_MOD_PATH="${ED}"
+	emake modules_install KERNEL_UNAME=${KERNEL_UNAME} INSTALL_MOD_PATH="${ED}"
 
 	cd ${WORKDIR}/NVIDIA*580.95.05
 	cp -rf firmware "${ED}/usr/lib/"
