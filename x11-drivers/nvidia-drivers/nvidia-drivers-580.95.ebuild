@@ -34,6 +34,10 @@ src_prepare() {
 	filter-ldflags "-Wl,-O*"
 	filter-ldflags "-Wl,-z,pack-relative-relocs*"
 
+	if use amd64; then
+		PATCHES+=( "${FILESDIR}/get_dev_pagemap_remove_arg2.patch" )
+	fi
+
 	default
 }
 
