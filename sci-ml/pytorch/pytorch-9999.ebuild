@@ -13,6 +13,7 @@ inherit python-r1
 
 DESCRIPTION="Pytorch machine learning library"
 EGIT_REPO_URI="https://github.com/pytorch/pytorch.git"
+EGIT_COMMIT="635941d8192294907a9d5deb6b34c673e6faffb1"
 EGIT_SUBMODULES=( '*' )
 LICENSE="BSD"
 KEYWORDS="amd64 arm64"
