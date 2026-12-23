@@ -134,4 +134,8 @@ src_install() {
 	set_vars
 
 	cmake_src_install
+
+	if [[ $(get_libdir) != "lib" && -d "${ED}/usr/lib" ]]; then
+		mv "${ED}/usr/lib/"*.so* "${ED}/usr/$(get_libdir)/" || die
+	fi
 }
