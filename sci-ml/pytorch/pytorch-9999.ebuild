@@ -137,5 +137,6 @@ src_install() {
 
 	if [[ $(get_libdir) != "lib" && -d "${ED}/usr/lib" ]]; then
 		mv "${ED}/usr/lib/"*.so* "${ED}/usr/$(get_libdir)/" || die
+		sed -i 's/\/lib/\/lib64/g' "${ED}/usr/share/cmake/Torch/TorchConfig.cmake" || die
 	fi
 }
